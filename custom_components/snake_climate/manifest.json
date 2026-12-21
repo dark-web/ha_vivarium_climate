@@ -1,12 +1,15 @@
 {
   "domain": "snake_climate",
-  "name": "Snake Climate",
-  "codeowners": [],
+  "name": "Vivarium Climate",
+  "codeowners": [
+    "@dark-web"
+  ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://example.invalid/snake_climate",
+  "documentation": "https://github.com/dark-web/ha_vivarium_climate",
   "integration_type": "service",
   "iot_class": "calculated",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/dark-web/ha_vivarium_climate/issues"
 }

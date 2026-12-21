@@ -53,7 +53,7 @@ def _location_schema(lat: float, lon: float, season: str) -> vol.Schema:
 async def _resolve_climate(hass, species: str, lat: float, lon: float) -> dict[str, Any] | None:
     try:
         tmax, tmin, tz = await async_fetch_normals(async_get_clientsession(hass), lat, lon)
-        source = "Open-Meteo ERA5 1991-2020"
+        source = "Open-Meteo Historical Weather API (ERA5), 1991-2020, CC BY 4.0"
     except ClimateFetchError:
         fb = preset_fallback(species, lat, lon)
         if fb is None:

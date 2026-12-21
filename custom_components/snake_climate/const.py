@@ -28,12 +28,11 @@ NORMALS_END = "2020-12-31"
 #  - Charleston, SC: NOAA 1991-2020 (SC State Climatology / climatestotravel);
 #    Mar-May estimated
 #  - Kandi, Benin: 1991-2020 normals (climate-zone.com) Jan-Jun; Jul-Dec
-#    estimated from WeatherSpark
+#    APPROXIMATE, estimated from WeatherSpark charts
 #  - Darwin Airport: BOM all-years means
 PRESETS: dict[str, dict] = {
     "western_hognose": {
         "label": "Western hognose (eastern Colorado)",
-        "name": "Hoggy",
         "latitude": 38.6473,
         "longitude": -102.9564,
         "timezone": "America/Denver",
@@ -43,7 +42,6 @@ PRESETS: dict[str, dict] = {
     },
     "corn_snake": {
         "label": "Corn snake (Charleston, SC)",
-        "name": "Micky",
         "latitude": 32.78,
         "longitude": -79.93,
         "timezone": "America/New_York",
@@ -53,7 +51,6 @@ PRESETS: dict[str, dict] = {
     },
     "royal_python": {
         "label": "Royal python (northern Benin)",
-        "name": "Monty",
         "latitude": 11.8474,
         "longitude": 3.9436,
         "timezone": "Africa/Porto-Novo",
@@ -63,7 +60,6 @@ PRESETS: dict[str, dict] = {
     },
     "childrens_python": {
         "label": "Children's python (Darwin, NT)",
-        "name": "Dundee",
         "latitude": -12.4239,
         "longitude": 130.8925,
         "timezone": "Australia/Darwin",
