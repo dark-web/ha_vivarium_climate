@@ -1,0 +1,12 @@
+{
+  "domain": "snake_climate",
+  "name": "Snake Climate",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://example.invalid/snake_climate",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.1.0"
+}

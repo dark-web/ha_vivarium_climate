@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a snake",
+        "data": {"name": "Snake name", "species": "Species preset"},
+        "data_description": {"species": "Sets default temperatures and the starting map location."}
+      },
+      "location": {
+        "title": "Native location",
+        "description": "Pick where {species} lives in the wild. 30-year temperature normals and the time zone are fetched from Open-Meteo for this point.",
+        "data": {"location": "Location", "season_mode": "Season alignment"}
+      }
+    },
+    "error": {"climate_fetch_failed": "Could not fetch climate normals from Open-Meteo, and this point is too far from the preset to use the bundled data. Try again later."},
+    "abort": {"already_configured": "A snake with this name already exists."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Native location",
+        "description": "Move the native location. Climate normals and time zone are fetched again.",
+        "data": {"location": "Location", "season_mode": "Season alignment"}
+      }
+    },
+    "error": {"climate_fetch_failed": "Could not fetch climate normals from Open-Meteo, and this point is too far from the preset to use the bundled data. Try again later."}
+  }
+}
