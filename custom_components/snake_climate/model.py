@@ -233,17 +233,18 @@ def native_at(site: Site, d: date, hour: float) -> float:
 def period_setpoints(site: Site, settings: Settings, seed: str, d: date) -> list[float]:
     """One value per EVO period (00, 03 ... 21).
 
-    The thermostat ramps from the old to the new setpoint over ramp_minutes,
-    then holds. The new setpoint is the mean of the curve over the hold part
-    of the period; with a full 3 h ramp it is the curve value at the end of
-    the period, so the ramps trace the curve point to point.
+    The thermostat reaches each setpoint at the period's start time, holds it,
+    then ramps to the next one over ramp_minutes so that it arrives on time.
+    The setpoint is the mean of the curve over the hold part of the period;
+    with a full 3 h ramp it is the curve value at the start of the period, so
+    the ramps trace the curve point to point.
     """
     ramp_h = max(0.0, min(3.0, settings.ramp_minutes / 60.0))
     out = []
     for h in PERIOD_HOURS:
-        start, end = h + ramp_h, h + 3.0
+        start, end = float(h), h + 3.0 - ramp_h
         if end - start < 1 / 60:
-            v = target_at(site, settings, seed, d, end)
+            v = target_at(site, settings, seed, d, start)
         else:
             n = max(2, int((end - start) * 12) + 1)  # 5-minute samples
             v = sum(

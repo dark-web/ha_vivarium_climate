@@ -39,7 +39,8 @@ you can move the location anywhere.
 - **Daily variation.** Repeatable random offsets for each day's max and min (seeded by date,
   carried over 3 days so warm and cool spells persist), clipped to ± Daily variation.
 - **Period setpoints.** For each 3-hour period, the mean of the curve over the part of the
-  period after the ramp. Set Thermostat ramp time to match your thermostat.
+  period before the ramp to the next one starts. This suits thermostats that finish the ramp at
+  the period's time, such as the Evo. Set Thermostat ramp time to match your thermostat.
 - **Brightness.** Sun elevation at the mapped native time ÷ reference elevation (default 80°)
   × 100, floored at Minimum day brightness while the sun is up, 0 at night.
 
