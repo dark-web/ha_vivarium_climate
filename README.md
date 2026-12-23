@@ -46,7 +46,8 @@ you can move the location anywhere.
 
 ## Entities (for an animal named Rex)
 - `sensor.rex_climate_target_temperature` (attributes: today's max/min, offsets, active range,
-  `schedule_today`, `schedule_tomorrow`)
+  `schedule_today`, `schedule_tomorrow`, and `curve_today`: the target every 15 minutes from
+  00:00 to 24:00, which is not kept in history)
 - `sensor.rex_climate_period_00_00_setpoint` … `period_21_00_setpoint`
 - `sensor.rex_climate_native_temperature` (diagnostic: unscaled native air temperature,
   monthly normals, climate source)

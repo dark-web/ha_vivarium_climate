@@ -1,4 +1,6 @@
 from unittest.mock import patch
+
+import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -21,6 +23,10 @@ async def test_flow_and_entities(hass):
     t = hass.states.get("sensor.nipper_climate_target_temperature")
     assert t and float(t.state) > 0
     print(t.attributes["schedule_today"])
+    curve = t.attributes["curve_today"]
+    assert [curve[0]["time"], curve[1]["time"], curve[-1]["time"], len(curve)] == ["00:00", "00:15", "24:00", 97]
+    assert max(p["temperature"] for p in curve) == pytest.approx(t.attributes["today_max"], abs=0.1)
+    assert "curve_today" in t.state_info["unrecorded_attributes"]
     # brumation switch changes target range
     await hass.services.async_call("switch", "turn_on", {"entity_id": "switch.nipper_climate_brumation"}, blocking=True)
     await hass.async_block_till_done()

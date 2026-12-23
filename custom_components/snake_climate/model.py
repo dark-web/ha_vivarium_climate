@@ -27,6 +27,7 @@ DECAY_B = 2.2  # night-time exponential decay coefficient
 MID_MONTH = (15.0, 45.0, 74.0, 104.5, 135.0, 165.5, 196.0, 227.0, 257.5, 288.0, 318.5, 349.0)
 
 PERIOD_HOURS = (0, 3, 6, 9, 12, 15, 18, 21)
+CURVE_STEP = 15  # minutes between the points of the daily curve
 
 
 @dataclass(frozen=True)
@@ -228,6 +229,14 @@ def native_at(site: Site, d: date, hour: float) -> float:
     if hour >= 24:
         return native_at(site, d + timedelta(days=1), hour - 24)
     return _curve(lambda x: native_extremes(site, x), site, d, hour)
+
+
+def day_curve(site: Site, settings: Settings, seed: str, d: date) -> list[tuple[int, float]]:
+    """(minutes after midnight, target) through the day, including midnight at its end."""
+    return [
+        (m, round(target_at(site, settings, seed, d, m / 60), 2))
+        for m in range(0, 24 * 60 + 1, CURVE_STEP)
+    ]
 
 
 def period_setpoints(site: Site, settings: Settings, seed: str, d: date) -> list[float]:

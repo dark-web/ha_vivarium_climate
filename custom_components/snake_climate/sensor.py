@@ -13,6 +13,7 @@ from .model import PERIOD_HOURS
 
 
 class TargetTemperature(SnakeEntity, SensorEntity):
+    _unrecorded_attributes = frozenset({"curve_today"})  # 97 points, too many to keep in history
     _attr_device_class = SensorDeviceClass.TEMPERATURE
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
@@ -28,7 +29,7 @@ class TargetTemperature(SnakeEntity, SensorEntity):
         s = self.snap
         keys = (
             "today_max", "today_min", "offset_max", "offset_min", "range_low", "range_high",
-            "schedule_today", "schedule_tomorrow",
+            "schedule_today", "schedule_tomorrow", "curve_today",
         )
         attrs = {k: s.get(k) for k in keys}
         attrs["brumation"] = bool(self.runtime.values.get("brumation"))

@@ -144,6 +144,10 @@ class SnakeRuntime:
             "periods": sched_today,
             "schedule_today": [{"time": f"{h:02d}:00", "temperature": v} for h, v in zip(model.PERIOD_HOURS, sched_today)],
             "schedule_tomorrow": [{"time": f"{h:02d}:00", "temperature": v} for h, v in zip(model.PERIOD_HOURS, sched_tomorrow)],
+            "curve_today": [
+                {"time": f"{m // 60:02d}:{m % 60:02d}", "temperature": v}
+                for m, v in model.day_curve(site, st, seed, today)
+            ],
             "elevation": round(elev, 1),
             "azimuth": round(azi, 1),
             "brightness": model.brightness(elev, st),
